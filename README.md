@@ -18,6 +18,7 @@ words. "Can my wife join me?" shares no word with "Ehegattennachzug".
 |---|---|---|---|
 | Keyword (BM25) | 12% | 0% / 0% | 33% / 50% |
 | Dense (multilingual-e5-small) | **54%** | **30% / 45%** | 50% / 83% |
+| Dense (multilingual-e5-base) | 62% | 35% / 55% | 50% / 83% |
 | Hybrid (both, rank fusion) | 54% | 10% / 45% | **83% / 83%** |
 
 hit@5 = the correct paragraph is among the first five results. Details per question:
@@ -25,6 +26,11 @@ hit@5 = the correct paragraph is among the first five results. Details per quest
 
 **What this shows**
 
+- A larger embedding model helped a little. multilingual-e5-base found the right paragraph in
+  the top five for 16 of 26 questions, the small model for 14. Both extra hits were English
+  questions; German stayed at 5 of 6. I kept the larger model because this project is mainly
+  for English questions, although the download is 1.1 GB instead of 471 MB. Two questions are
+  too few to prove that it is better in general.
 - Hybrid search is often recommended as the default. Here it made English questions worse:
   hit@1 fell from 30% to 10%. Keyword search found no correct paragraph for any English
   question, so fusing its list only added noise.

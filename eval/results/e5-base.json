@@ -1,0 +1,839 @@
+{
+  "keyword": {
+    "all": {
+      "questions": 26,
+      "hit@1": 0.07692307692307693,
+      "hit@5": 0.11538461538461539,
+      "mrr@10": 0.09560439560439561
+    },
+    "de": {
+      "questions": 6,
+      "hit@1": 0.3333333333333333,
+      "hit@5": 0.5,
+      "mrr@10": 0.4142857142857143
+    },
+    "en": {
+      "questions": 20,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "mrr@10": 0.0
+    },
+    "median_ms": 6.6,
+    "details": [
+      {
+        "id": "q01",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 59",
+          "BeschV § 17",
+          "AufenthV § 60a"
+        ]
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 45b",
+          "AufenthV § 63",
+          "BeschV § 15d"
+        ]
+      },
+      {
+        "id": "q03",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15a",
+          "AufenthG § 59",
+          "BeschV § 15d"
+        ]
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 63",
+          "AufenthG § 99",
+          "BeschV § 15a"
+        ]
+      },
+      {
+        "id": "q05",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 63",
+          "AufenthG § 2",
+          "AufenthV § 16"
+        ]
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15a",
+          "AufenthG § 72",
+          "AufenthG § 59"
+        ]
+      },
+      {
+        "id": "q07",
+        "lang": "en",
+        "rank": null,
+        "top3": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15a",
+          "AufenthG § 72",
+          "AufenthG § 59"
+        ]
+      },
+      {
+        "id": "q09",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 72",
+          "BeschV § 15a",
+          "AufenthG § 59"
+        ]
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 60a",
+          "AufenthG § 99",
+          "AufenthG § 72"
+        ]
+      },
+      {
+        "id": "q11",
+        "lang": "en",
+        "rank": null,
+        "top3": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15a",
+          "AufenthG § 72",
+          "AufenthG § 99"
+        ]
+      },
+      {
+        "id": "q13",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 82b",
+          "AufenthG § 72",
+          "BeschV § 15a"
+        ]
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 62",
+          "AufenthG § 45b",
+          "AufenthV § 63"
+        ]
+      },
+      {
+        "id": "q15",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 45b",
+          "AufenthV § 69",
+          "AufenthV § 63"
+        ]
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 45b",
+          "AufenthV § 62",
+          "AufenthG § 59"
+        ]
+      },
+      {
+        "id": "q17",
+        "lang": "en",
+        "rank": null,
+        "top3": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 63",
+          "AufenthG § 99",
+          "BeschV § 15a"
+        ]
+      },
+      {
+        "id": "q19",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 45b",
+          "StAG § 16",
+          "AufenthV § 63"
+        ]
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 6",
+          "AufenthG § 14",
+          "AufenthV § 69"
+        ]
+      },
+      {
+        "id": "q21",
+        "lang": "de",
+        "rank": 7,
+        "top3": [
+          "StAG § 16",
+          "BeschV § 15c",
+          "AufenthV § 59"
+        ]
+      },
+      {
+        "id": "q22",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 82",
+          "AufenthG § 52"
+        ]
+      },
+      {
+        "id": "q23",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 44a",
+          "AufenthG § 44",
+          "AufenthG § 8"
+        ]
+      },
+      {
+        "id": "q24",
+        "lang": "de",
+        "rank": null,
+        "top3": [
+          "AufenthG § 20a",
+          "AufenthG § 17",
+          "AufenthG § 18c"
+        ]
+      },
+      {
+        "id": "q25",
+        "lang": "de",
+        "rank": 5,
+        "top3": [
+          "BeschV § 1",
+          "AufenthG § 73a",
+          "AufenthG § 36a"
+        ]
+      },
+      {
+        "id": "q26",
+        "lang": "de",
+        "rank": 7,
+        "top3": [
+          "AufenthG § 9a",
+          "StAG § 16",
+          "AufenthG § 1"
+        ]
+      }
+    ]
+  },
+  "dense": {
+    "all": {
+      "questions": 26,
+      "hit@1": 0.38461538461538464,
+      "hit@5": 0.6153846153846154,
+      "mrr@10": 0.47953296703296705
+    },
+    "de": {
+      "questions": 6,
+      "hit@1": 0.5,
+      "hit@5": 0.8333333333333334,
+      "mrr@10": 0.625
+    },
+    "en": {
+      "questions": 20,
+      "hit@1": 0.35,
+      "hit@5": 0.55,
+      "mrr@10": 0.4358928571428572
+    },
+    "median_ms": 58.1,
+    "details": [
+      {
+        "id": "q01",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 16b",
+          "BeschV § 15",
+          "BeschV § 14"
+        ]
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "rank": 8,
+        "top3": [
+          "StAG § 35",
+          "BeschV § 14",
+          "BeschV § 15"
+        ]
+      },
+      {
+        "id": "q03",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 18i",
+          "AufenthV § 39"
+        ]
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 20b",
+          "BeschV § 6"
+        ]
+      },
+      {
+        "id": "q05",
+        "lang": "en",
+        "rank": 4,
+        "top3": [
+          "AufenthG § 51",
+          "AufenthV § 39",
+          "AufenthG § 18i"
+        ]
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "rank": 7,
+        "top3": [
+          "StAG § 35",
+          "AufenthG § 16e",
+          "BeschV § 15d"
+        ]
+      },
+      {
+        "id": "q07",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 24",
+          "BeschV § 1",
+          "StAG § 35"
+        ]
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "rank": 5,
+        "top3": [
+          "StAG § 35",
+          "StAG § 9",
+          "AufenthG § 37"
+        ]
+      },
+      {
+        "id": "q09",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 20a",
+          "AufenthG § 20b",
+          "AufenthG § 43"
+        ]
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 20a",
+          "AufenthG § 17",
+          "AufenthG § 20b"
+        ]
+      },
+      {
+        "id": "q11",
+        "lang": "en",
+        "rank": 2,
+        "top3": [
+          "BeschV § 12",
+          "AufenthG § 30",
+          "AufenthG § 2"
+        ]
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "StAG § 35",
+          "AufenthG § 24",
+          "AufenthG § 26"
+        ]
+      },
+      {
+        "id": "q13",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 24",
+          "AufenthG § 101",
+          "AufenthG § 26"
+        ]
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 48",
+          "AufenthV § 44a",
+          "AufenthV § 47"
+        ]
+      },
+      {
+        "id": "q15",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 40",
+          "AufenthV § 7",
+          "AufenthG § 12"
+        ]
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 19",
+          "AufenthG § 60c"
+        ]
+      },
+      {
+        "id": "q17",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 2a",
+          "BeschV § 15a",
+          "AufenthG § 16d"
+        ]
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 21",
+          "AufenthG § 4a",
+          "AufenthG § 19c"
+        ]
+      },
+      {
+        "id": "q19",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 33",
+          "AufenthG § 32",
+          "StAG § 10"
+        ]
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "rank": 2,
+        "top3": [
+          "AufenthV § 31a",
+          "AufenthG § 81a",
+          "AufenthV § 69"
+        ]
+      },
+      {
+        "id": "q21",
+        "lang": "de",
+        "rank": 2,
+        "top3": [
+          "BeschV § 14",
+          "AufenthG § 16b",
+          "BeschV § 15d"
+        ]
+      },
+      {
+        "id": "q22",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 82",
+          "AufenthG § 52"
+        ]
+      },
+      {
+        "id": "q23",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 44a",
+          "AufenthG § 44",
+          "AufenthG § 43"
+        ]
+      },
+      {
+        "id": "q24",
+        "lang": "de",
+        "rank": 4,
+        "top3": [
+          "BeschV § 14",
+          "AufenthG § 17",
+          "AufenthG § 16e"
+        ]
+      },
+      {
+        "id": "q25",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 32",
+          "AufenthG § 80",
+          "AufenthG § 36"
+        ]
+      },
+      {
+        "id": "q26",
+        "lang": "de",
+        "rank": null,
+        "top3": [
+          "AufenthG § 91d",
+          "AufenthG § 18f",
+          "AufenthG § 98c"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "all": {
+      "questions": 26,
+      "hit@1": 0.23076923076923078,
+      "hit@5": 0.5384615384615384,
+      "mrr@10": 0.3455128205128205
+    },
+    "de": {
+      "questions": 6,
+      "hit@1": 0.6666666666666666,
+      "hit@5": 0.6666666666666666,
+      "mrr@10": 0.6851851851851851
+    },
+    "en": {
+      "questions": 20,
+      "hit@1": 0.1,
+      "hit@5": 0.5,
+      "mrr@10": 0.24361111111111108
+    },
+    "median_ms": 54.6,
+    "details": [
+      {
+        "id": "q01",
+        "lang": "en",
+        "rank": 2,
+        "top3": [
+          "BeschV § 10",
+          "AufenthG § 16b",
+          "BeschV § 17"
+        ]
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15d",
+          "AufenthG § 18d",
+          "StAG § 35"
+        ]
+      },
+      {
+        "id": "q03",
+        "lang": "en",
+        "rank": 3,
+        "top3": [
+          "AufenthG § 18i",
+          "AufenthG § 91f",
+          "AufenthG § 18g"
+        ]
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "rank": 3,
+        "top3": [
+          "AufenthV § 45",
+          "AufenthG § 20a",
+          "AufenthG § 18g"
+        ]
+      },
+      {
+        "id": "q05",
+        "lang": "en",
+        "rank": 9,
+        "top3": [
+          "AufenthV § 39",
+          "AufenthG § 20a",
+          "AufenthV § 45"
+        ]
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 15d",
+          "StAG § 35",
+          "BeschV § 15a"
+        ]
+      },
+      {
+        "id": "q07",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 24",
+          "BeschV § 1",
+          "StAG § 35"
+        ]
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "rank": 9,
+        "top3": [
+          "StAG § 35",
+          "BeschV § 15a",
+          "StAG § 9"
+        ]
+      },
+      {
+        "id": "q09",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 20a",
+          "AufenthG § 72",
+          "AufenthG § 20b"
+        ]
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "rank": 4,
+        "top3": [
+          "BeschV § 15a",
+          "BeschV § 15d",
+          "AufenthG § 16f"
+        ]
+      },
+      {
+        "id": "q11",
+        "lang": "en",
+        "rank": 2,
+        "top3": [
+          "BeschV § 12",
+          "AufenthG § 30",
+          "AufenthG § 2"
+        ]
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "StAG § 35",
+          "BeschV § 15a",
+          "AufenthG § 24"
+        ]
+      },
+      {
+        "id": "q13",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 101",
+          "AufenthV § 13",
+          "AufenthG § 24"
+        ]
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "rank": 1,
+        "top3": [
+          "AufenthV § 45",
+          "AufenthV § 48",
+          "AufenthV § 62"
+        ]
+      },
+      {
+        "id": "q15",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthV § 69",
+          "AufenthV § 40",
+          "AufenthG § 45b"
+        ]
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "AufenthG § 60d",
+          "AufenthG § 18g",
+          "AufenthG § 45b"
+        ]
+      },
+      {
+        "id": "q17",
+        "lang": "en",
+        "rank": null,
+        "top3": [
+          "BeschV § 2a",
+          "BeschV § 15a",
+          "AufenthG § 16d"
+        ]
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "rank": 5,
+        "top3": [
+          "BeschV § 15a",
+          "BeschV § 15d",
+          "AufenthG § 20a"
+        ]
+      },
+      {
+        "id": "q19",
+        "lang": "en",
+        "rank": 3,
+        "top3": [
+          "AufenthG § 60d",
+          "AufenthG § 12a",
+          "AufenthG § 33"
+        ]
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "rank": 5,
+        "top3": [
+          "AufenthV § 69",
+          "AufenthV § 65",
+          "AufenthV § 31a"
+        ]
+      },
+      {
+        "id": "q21",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 16b",
+          "BeschV § 22",
+          "BeschV § 15"
+        ]
+      },
+      {
+        "id": "q22",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 18g",
+          "AufenthG § 82",
+          "AufenthG § 52"
+        ]
+      },
+      {
+        "id": "q23",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 44a",
+          "AufenthG § 44",
+          "AufenthG § 8"
+        ]
+      },
+      {
+        "id": "q24",
+        "lang": "de",
+        "rank": 9,
+        "top3": [
+          "AufenthG § 17",
+          "AufenthG § 16b",
+          "AufenthG § 16e"
+        ]
+      },
+      {
+        "id": "q25",
+        "lang": "de",
+        "rank": 1,
+        "top3": [
+          "AufenthG § 32",
+          "AufenthG § 36a",
+          "AufenthG § 25a"
+        ]
+      },
+      {
+        "id": "q26",
+        "lang": "de",
+        "rank": null,
+        "top3": [
+          "AufenthG § 1",
+          "AufenthG § 98",
+          "AufenthG § 91d"
+        ]
+      }
+    ]
+  }
+}

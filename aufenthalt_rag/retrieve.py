@@ -10,7 +10,7 @@ from rank_bm25 import BM25Okapi
 
 from .chunk import Chunk
 
-MODEL = "intfloat/multilingual-e5-small"
+MODEL = "intfloat/multilingual-e5-base"
 
 
 @dataclass(frozen=True)
