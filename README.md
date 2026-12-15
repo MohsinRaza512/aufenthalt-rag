@@ -80,9 +80,9 @@ Laws covered: AufenthG, AufenthV, BeschV, StAG, as of 29 March 2026. See [data/S
 
 ## How AI was used
 
-Claude (Anthropic) wrote the first version of the code, the draft questions and this README.
-Mohsin Raza reviews every step before it is merged. The commit history shows who made each
-change.
+Claude (Anthropic) wrote the code, the test questions and most of this README. Mohsin Raza owns
+the project, set its direction and ran the embedding model comparison. The commit history shows
+who made each change.
 
 ## License
 
