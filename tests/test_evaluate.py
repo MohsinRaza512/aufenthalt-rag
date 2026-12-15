@@ -31,3 +31,22 @@ def test_unanswerable_questions_are_not_scored():
         {"id": "2", "lang": "de", "question": "BAföG?", "gold": []},
     ]
     assert evaluate(KeywordSearch(load_chunks()), questions)["all"]["questions"] == 1
+
+
+def test_answer_summary():
+    from aufenthalt_rag.evaluate_answers import summarize as summarize_answers
+
+    questions = [
+        {"id": "1", "gold": ["A § 1"], "fact": "140"},
+        {"id": "2", "gold": ["A § 2"], "fact": ""},
+        {"id": "3", "gold": [], "fact": ""},
+    ]
+    row = {"answer": "140 days", "refused_because": "", "sources": ["A § 1"], "grade": "correct"}
+    rows = [
+        row | {"id": "1"},
+        row | {"id": "2", "refused_because": "x", "grade": ""},
+        row | {"id": "3", "refused_because": "x", "grade": ""},
+    ]
+    s = summarize_answers(questions, rows)
+    assert (s["answered"], s["fact is in the answer"], s["correctly refused"]) == (1, 1, 1)
+    assert s["grades of shown answers"] == {"correct": 1}
