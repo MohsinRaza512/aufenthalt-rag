@@ -1,7 +1,15 @@
 import numpy as np
 
 from aufenthalt_rag.chunk import Chunk
-from aufenthalt_rag.retrieve import DenseSearch, HybridSearch, KeywordSearch, tokenize
+from aufenthalt_rag.retrieve import (
+    DenseSearch,
+    HybridSearch,
+    KeywordSearch,
+    RerankSearch,
+    TranslatedSearch,
+    paragraphs_named_in,
+    tokenize,
+)
 
 
 def chunk(pid, text):
@@ -65,3 +73,29 @@ def test_cached_vectors_are_reused(tmp_path):
     DenseSearch(CHUNKS, counting_encode, tmp_path)
     DenseSearch(CHUNKS, counting_encode, tmp_path)
     assert calls == [len(CHUNKS)]
+
+
+def test_translated_search_uses_the_german_question():
+    dense = DenseSearch(CHUNKS, fake_encode)
+    search = TranslatedSearch(dense, lambda q: "Studium")
+    # "family" finds § 18g, its stand-in translation finds § 2. Both must be at the top.
+    assert set(ids(search.search("family", k=2))) == {"A § 18g", "A § 2"}
+
+
+def test_reranker_decides_the_order():
+    dense = DenseSearch(CHUNKS, fake_encode)
+    prefer_visum = lambda pairs: np.array([float("Visum" in text) for _, text in pairs])
+    found = ids(RerankSearch(dense, str, prefer_visum).search("card", k=3))
+    assert found[0] == "B § 1" and len(found) == 3
+
+
+def test_named_paragraph_comes_first_and_only_once():
+    dense = DenseSearch(CHUNKS, fake_encode)
+    same = lambda pairs: np.zeros(len(pairs))
+    found = ids(RerankSearch(dense, str, same).search("What does § 2 B say?"))
+    assert found[0] == "B § 2" and found.count("B § 2") == 1
+
+
+def test_number_without_a_law_matches_every_law():
+    assert ids(paragraphs_named_in("§ 1", CHUNKS)) == ["A § 1", "B § 1"]
+    assert paragraphs_named_in("How many years?", CHUNKS) == []

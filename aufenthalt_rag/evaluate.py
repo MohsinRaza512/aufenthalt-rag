@@ -1,6 +1,6 @@
 """Measure each search method on eval/questions.jsonl.
 
-Usage: python -m aufenthalt_rag.evaluate [--methods keyword] [--out eval/results/baseline.json]
+Usage: python -m aufenthalt_rag.evaluate [--methods keyword] [--out eval/results/rerank.json]
 """
 
 import argparse
@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from .chunk import load_chunks
-from .retrieve import build_searchers
+from .retrieve import METHODS, build_searchers
 
 
 def first_hit_rank(found: list[str], gold: list[str]) -> int | None:
@@ -57,7 +57,7 @@ def table(results: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--methods", nargs="+", default=["keyword", "dense", "hybrid"])
+    parser.add_argument("--methods", nargs="+", default=METHODS, choices=METHODS)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     lines = Path("eval/questions.jsonl").read_text(encoding="utf-8").splitlines()

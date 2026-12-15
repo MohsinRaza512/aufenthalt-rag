@@ -1,4 +1,4 @@
-"""Three ways to find the right paragraph: keywords, meaning, and both combined."""
+"""Five ways to find the right paragraph, from shared words to a reranking model."""
 
 import hashlib
 import re
@@ -11,6 +11,8 @@ from rank_bm25 import BM25Okapi
 from .chunk import Chunk
 
 MODEL = "intfloat/multilingual-e5-base"
+RERANKER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+METHODS = ("keyword", "dense", "hybrid", "translated", "rerank")
 
 
 @dataclass(frozen=True)
@@ -70,27 +72,90 @@ class DenseSearch:
             np.save(path, self.encode(texts))
         return np.load(path)
 
+    def scores(self, query: str):
+        return self.vectors @ self.encode(["query: " + query])[0]
+
+    def top(self, query: str, n: int) -> list[int]:
+        """Positions of the n best chunks."""
+        return [int(i) for i in np.argsort(-self.scores(query), kind="stable")[:n]]
+
     def search(self, query: str, k: int = 5) -> list[Hit]:
-        scores = self.vectors @ self.encode(["query: " + query])[0]
-        return best_per_paragraph(self.chunks, scores, k)
+        return best_per_paragraph(self.chunks, self.scores(query), k)
+
+
+def fuse(lists: list[list[Hit]], constant: int = 60) -> list[Hit]:
+    """Reciprocal rank fusion: adds 1 / (60 + rank) from each list, ignores raw scores."""
+    points: dict[str, float] = {}
+    chunk: dict[str, Chunk] = {}
+    for hits in lists:
+        for rank, hit in enumerate(hits, 1):
+            pid = hit.chunk.paragraph_id
+            points[pid] = points.get(pid, 0) + 1 / (constant + rank)
+            chunk.setdefault(pid, hit.chunk)
+    ranked = sorted(points, key=points.get, reverse=True)
+    return [Hit(chunk[pid], points[pid]) for pid in ranked]
 
 
 class HybridSearch:
-    """Reciprocal rank fusion: adds 1 / (60 + rank) from each list, ignores raw scores."""
+    """Keyword and dense results, fused by rank."""
 
-    def __init__(self, *searchers, depth: int = 20, constant: int = 60):
-        self.searchers, self.depth, self.constant = searchers, depth, constant
+    def __init__(self, *searchers, depth: int = 20):
+        self.searchers, self.depth = searchers, depth
 
     def search(self, query: str, k: int = 5) -> list[Hit]:
-        points: dict[str, float] = {}
-        chunk: dict[str, Chunk] = {}
-        for searcher in self.searchers:
-            for rank, hit in enumerate(searcher.search(query, self.depth), 1):
-                pid = hit.chunk.paragraph_id
-                points[pid] = points.get(pid, 0) + 1 / (self.constant + rank)
-                chunk.setdefault(pid, hit.chunk)
-        ranked = sorted(points, key=points.get, reverse=True)[:k]
-        return [Hit(chunk[pid], points[pid]) for pid in ranked]
+        return fuse([s.search(query, self.depth) for s in self.searchers])[:k]
+
+
+class TranslatedSearch:
+    """Dense search with the original question and its German translation, then fused."""
+
+    def __init__(self, dense: DenseSearch, translate, depth: int = 20):
+        self.dense, self.translate, self.depth = dense, translate, depth
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        lists = [self.dense.search(q, self.depth) for q in {query: 1, self.translate(query): 1}]
+        return fuse(lists)[:k]
+
+
+class RerankSearch:
+    """Dense search collects candidates, then a slower model reads question and text together.
+
+    An embedding squeezes each text into one vector before it sees the question. The reranker
+    sees both at once, so it judges better, but it is too slow to run on the whole corpus.
+    """
+
+    def __init__(self, dense: DenseSearch, translate, score=None, candidates: int = 25):
+        self.dense, self.translate, self.candidates = dense, translate, candidates
+        self.score = score or load_reranker()
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        german = self.translate(query)
+        picked = sorted({i for q in (query, german) for i in self.dense.top(q, self.candidates)})
+        chunks = [self.dense.chunks[i] for i in picked]
+        scores = self.score([(german, c.search_text) for c in chunks])
+        named = paragraphs_named_in(query, self.dense.chunks)
+        hits = named + best_per_paragraph(chunks, scores, k + len(named))
+        unique = {h.chunk.paragraph_id: h for h in reversed(hits)}
+        return [h for h in hits if unique.get(h.chunk.paragraph_id) is h][:k]
+
+
+def paragraphs_named_in(query: str, chunks: list[Chunk]) -> list[Hit]:
+    """ "Was regelt § 18c AufenthG?" names its answer, so no search is needed for it."""
+    hits: dict[str, Hit] = {}
+    laws = "|".join(sorted({c.paragraph_id.split(" ")[0] for c in chunks}))
+    for number, law in re.findall(rf"§\s*(\d+[a-z]?)(?:\s+({laws})\b)?", query):
+        for c in chunks:
+            chunk_law, _, chunk_number = c.paragraph_id.split(" ")
+            if chunk_number == number and law in ("", chunk_law):
+                hits.setdefault(c.paragraph_id, Hit(c, 1.0))
+    return list(hits.values())
+
+
+def load_reranker():
+    from sentence_transformers import CrossEncoder
+
+    model = CrossEncoder(RERANKER, max_length=512, device="cpu")
+    return lambda pairs: model.predict(pairs, batch_size=16)
 
 
 def load_encoder():
@@ -100,10 +165,21 @@ def load_encoder():
     return lambda texts: model.encode(texts, normalize_embeddings=True, batch_size=32)
 
 
-def build_searchers(chunks: list[Chunk], names=("keyword", "dense", "hybrid")) -> dict:
-    keyword = KeywordSearch(chunks)
-    if tuple(names) == ("keyword",):
-        return {"keyword": keyword}
-    dense = DenseSearch(chunks, cache_dir=Path("data/index"))
-    every = {"keyword": keyword, "dense": dense, "hybrid": HybridSearch(dense, keyword)}
-    return {name: every[name] for name in names}
+def build_searchers(chunks: list[Chunk], names=METHODS) -> dict:
+    """Load only the models that the requested methods need."""
+    found = {}
+    if {"keyword", "hybrid"} & set(names):
+        found["keyword"] = KeywordSearch(chunks)
+    if set(names) - {"keyword"}:
+        dense = found["dense"] = DenseSearch(chunks, cache_dir=Path("data/index"))
+    if "hybrid" in names:
+        found["hybrid"] = HybridSearch(dense, found["keyword"])
+    if {"translated", "rerank"} & set(names):
+        from .translate import Translator
+
+        translate = Translator()
+        if "translated" in names:
+            found["translated"] = TranslatedSearch(dense, translate)
+        if "rerank" in names:
+            found["rerank"] = RerankSearch(dense, translate)
+    return {name: found[name] for name in names}
