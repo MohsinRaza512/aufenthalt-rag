@@ -128,15 +128,27 @@ class RerankSearch:
         self.dense, self.translate, self.candidates = dense, translate, candidates
         self.score = score or load_reranker()
 
-    def search(self, query: str, k: int = 5) -> list[Hit]:
+    def passages(self, query: str, k: int = 6) -> list[Hit]:
+        """The best chunks. Several may come from one paragraph, which an answer often needs."""
         german = self.translate(query)
         picked = sorted({i for q in (query, german) for i in self.dense.top(q, self.candidates)})
         chunks = [self.dense.chunks[i] for i in picked]
         scores = self.score([(german, c.search_text) for c in chunks])
-        named = paragraphs_named_in(query, self.dense.chunks)
-        hits = named + best_per_paragraph(chunks, scores, k + len(named))
-        unique = {h.chunk.paragraph_id: h for h in reversed(hits)}
-        return [h for h in hits if unique.get(h.chunk.paragraph_id) is h][:k]
+        order = np.argsort(-np.asarray(scores), kind="stable")
+        hits = paragraphs_named_in(query, self.dense.chunks)
+        hits += [
+            Hit(chunks[i], float(scores[i]))
+            for i in order
+            if chunks[i] not in {h.chunk for h in hits}
+        ]
+        return hits[:k]
+
+    def search(self, query: str, k: int = 5) -> list[Hit]:
+        """The best paragraphs, each shown by its best chunk."""
+        best: dict[str, Hit] = {}
+        for hit in self.passages(query, k=len(self.dense.chunks)):
+            best.setdefault(hit.chunk.paragraph_id, hit)
+        return list(best.values())[:k]
 
 
 def paragraphs_named_in(query: str, chunks: list[Chunk]) -> list[Hit]:

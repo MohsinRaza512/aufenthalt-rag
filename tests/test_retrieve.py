@@ -99,3 +99,10 @@ def test_named_paragraph_comes_first_and_only_once():
 def test_number_without_a_law_matches_every_law():
     assert ids(paragraphs_named_in("§ 1", CHUNKS)) == ["A § 1", "B § 1"]
     assert paragraphs_named_in("How many years?", CHUNKS) == []
+
+
+def test_passages_can_repeat_a_paragraph_but_search_does_not():
+    prefer_card = lambda pairs: np.array([float("Karte" in text) for _, text in pairs])
+    search = RerankSearch(DenseSearch(CHUNKS, fake_encode), str, prefer_card)
+    assert ids(search.passages("card", k=2)) == ["A § 1", "A § 1"]
+    assert ids(search.search("card", k=2)).count("A § 1") == 1
