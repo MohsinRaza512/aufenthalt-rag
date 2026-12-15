@@ -6,13 +6,13 @@ Usage: python -m aufenthalt_rag.ask "Which salary do I need for an EU Blue Card?
 import argparse
 
 from .chunk import load_chunks
-from .retrieve import build_searchers
+from .retrieve import METHODS, build_searchers
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
-    parser.add_argument("--method", choices=["keyword", "dense", "hybrid"], default="dense")
+    parser.add_argument("--method", choices=METHODS, default="rerank")
     parser.add_argument("-k", type=int, default=3)
     args = parser.parse_args()
     searcher = build_searchers(load_chunks(), (args.method,))[args.method]
