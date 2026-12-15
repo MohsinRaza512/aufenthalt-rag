@@ -27,10 +27,10 @@ hit@5 = the correct paragraph is among the first five results. Details per quest
 **What this shows**
 
 - A larger embedding model helped a little. multilingual-e5-base found the right paragraph in
-  the top five for 16 of 26 questions, the small model for 14. Both extra hits were English
-  questions; German stayed at 5 of 6. I kept the larger model because this project is mainly
-  for English questions, although the download is 1.1 GB instead of 471 MB. Two questions are
-  too few to prove that it is better in general.
+  the top five for 16 of 26 questions, the small model for 14. The total hides changes in both
+  directions: five questions were gained and three were lost. I kept the larger model because
+  the net gain was in English questions, which this project is mainly for, although the download
+  is 1.1 GB instead of 471 MB. This is too small a difference to prove that it is better.
 - Hybrid search is often recommended as the default. Here it made English questions worse:
   hit@1 fell from 30% to 10%. Keyword search found no correct paragraph for any English
   question, so fusing its list only added noise.
