@@ -21,6 +21,8 @@ def clean(text: str) -> str:
     """Undo the fixed-width line wrapping but keep the blank lines between blocks."""
     text = text.replace("\\.", ".")
     text = re.sub(r"\n[ \t]*\n\s*", "\n\n", text)
+    # "Schengen-\nStaat" is one word, "Anpassungs-\noder" is not.
+    text = re.sub(r"(?<=\w-)\n(?!\n)\s*(?!(?:und|oder|bzw|sowie)\b)(?=\w)", "", text)
     text = re.sub(r"(?<!\n)\n(?!\n)\s*", " ", text)
     text = re.sub(r"(?m)^[*\s]+(?=\S|$)", "", text) if "\n* " in text else text  # table markup
     return re.sub(r"[ \t]+", " ", text).strip()

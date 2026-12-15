@@ -17,6 +17,12 @@ def test_clean_joins_wrapped_lines_but_keeps_blocks():
     )
 
 
+def test_clean_joins_words_split_at_a_hyphen():
+    assert clean("der Schengen-\nStaat mit Anpassungs-\noder Ausgleich") == (
+        "der Schengen-Staat mit Anpassungs- oder Ausgleich"
+    )
+
+
 def test_law_without_a_paragraph_title():
     record = parse([row("rustag", "10", "StAG\n§ 10\n\n\n(1) Ein Ausländer")])
     assert (record["id"], record["title"]) == ("StAG § 10", "")

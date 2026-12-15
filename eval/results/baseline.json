@@ -18,7 +18,7 @@
       "hit@5": 0.0,
       "mrr@10": 0.0
     },
-    "median_ms": 4.7,
+    "median_ms": 4.1,
     "details": [
       {
         "id": "q01",
@@ -289,7 +289,7 @@
       "hit@5": 0.45,
       "mrr@10": 0.38055555555555554
     },
-    "median_ms": 23.5,
+    "median_ms": 24.9,
     "details": [
       {
         "id": "q01",
@@ -448,7 +448,7 @@
         "top3": [
           "AufenthG § 19",
           "AufenthG § 18g",
-          "BeschV § 10a"
+          "AufenthG § 18i"
         ]
       },
       {
@@ -572,7 +572,7 @@
       "hit@5": 0.45,
       "mrr@10": 0.2
     },
-    "median_ms": 30.3,
+    "median_ms": 25.0,
     "details": [
       {
         "id": "q01",
@@ -619,9 +619,9 @@
         "lang": "en",
         "rank": null,
         "top3": [
-          "AufenthG § 20a",
           "AufenthV § 39",
-          "AufenthG § 19b"
+          "AufenthG § 19b",
+          "AufenthV § 63"
         ]
       },
       {
