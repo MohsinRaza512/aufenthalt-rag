@@ -2,7 +2,10 @@
 
 Ask a question in English, find the paragraph of German residence or work law that answers it.
 
-**Status:** step 1 of 3, retrieval only. It finds paragraphs; it does not write answers yet.
+Finding the paragraph works well: it is in the top five for 89% of the test questions. Letting a
+small local model write the answer does not work well enough yet: 8 of 34 answers were wrong.
+So the tool shows the law text by default, and a written answer only on request.
+
 This is a study project and not legal advice.
 
 ## Why this is hard
@@ -10,7 +13,7 @@ This is a study project and not legal advice.
 The law is in German legal language. The people who need it often ask in English, in everyday
 words. "Can my wife join me?" shares no word with "Ehegattennachzug".
 
-## Results so far
+## Results: finding the paragraph
 
 36 questions with a known correct paragraph, 391 paragraphs to choose from.
 
@@ -60,6 +63,39 @@ Run on the first 26 questions with dense search
   the net gain was in English questions, which this project is mainly for, although the download
   is 1.1 GB instead of 471 MB. This is too small a difference to prove that it is better.
 
+## Results: writing an answer
+
+A model with 2 billion parameters (Qwen3.5-2B) gets the six best passages and writes one or two
+sentences with a source. It runs on a normal CPU without an API key. 48 questions: 36 with an
+answer in these laws, 12 without.
+
+| Questions with an answer (36) | | Questions without an answer (12) | |
+|---|---|---|---|
+| Correct | 14 | Correctly refused | 10 |
+| Partly correct | 12 | Answered anyway | 2 |
+| **Wrong** | **8** | | |
+| Refused | 2 | | |
+
+Claude graded the answers by reading each one next to the law text. No lawyer checked them. All
+answers and grades: [eval/results/answers.jsonl](eval/results/answers.jsonl). The median time is
+20 seconds per question on a two-core CPU.
+
+**What this shows**
+
+- The wrong answers sound as sure as the right ones. One says that the approval of the Federal
+  Employment Agency ends after five years of work; the law says two.
+- Two checks in plain code run before an answer is shown: it must cite a source it was given, and
+  every number must be in that source. The second check caught an invented "40 hours per day".
+  It cannot catch a real number from the wrong rule.
+- Which passages the model gets matters. With the best passage from each of four paragraphs, the
+  right Absatz reached the model for 19 of 34 questions. With the six best passages, even if
+  several come from one paragraph, it was 27 of 34.
+- The reranker's score does not tell whether an answer exists. Some questions without an answer
+  score higher than questions with one. The model has to decide that itself.
+
+Two smaller models, Qwen2.5-1.5B and Qwen3-1.7B, gave clearly worse answers. The instructions were
+improved after reading answers to these same questions, so new questions would probably do worse.
+
 ## Run it
 
 Python 3.11 or newer.
@@ -70,9 +106,12 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dense,dev]"
 
 python -m aufenthalt_rag.ask "Which salary do I need for an EU Blue Card?"
+python -m aufenthalt_rag.ask "Which salary do I need for an EU Blue Card?" --answer
 python -m aufenthalt_rag.evaluate
 pytest
 ```
+
+`--answer` downloads another 4.5 GB and needs about 8 GB of memory.
 
 The first run downloads three models (about 2 GB) and encodes the corpus, which takes a few minutes
 on a CPU. Later runs read the saved vectors.
@@ -84,20 +123,22 @@ raw dataset -> ingest.py -> data/laws.jsonl   one record per paragraph
             -> chunk.py                       one chunk per Absatz, max. 1,200 characters
             -> translate.py                   English question to German
             -> retrieve.py                    keyword | dense | hybrid | translated | rerank
+            -> answer.py                      short answer with sources, checked by code
             -> evaluate.py                    hit@1, hit@5, MRR on eval/questions.jsonl
+            -> evaluate_answers.py            refusals, citations, facts, grades
 ```
 
 Laws covered: AufenthG, AufenthV, BeschV, StAG, as of 29 March 2026. See [data/SOURCE.md](data/SOURCE.md).
 
 ## Next
 
-1. Answers with citations, and "not in these laws" for the four questions that have no answer here.
+1. A stronger model for the answers, measured on the same questions.
 2. A second set of questions that is not used for choosing methods.
-3. FastAPI service, Docker, live demo.
+3. FastAPI service, Docker, live demo of the search.
 
 ## How AI was used
 
-Claude (Anthropic) wrote the code, the test questions and most of this README. Mohsin Raza owns
+Claude (Anthropic) wrote the code, the test questions, the grades and most of this README. Mohsin Raza owns
 the project, set its direction and ran the embedding model comparison. The commit history shows
 who made each change.
 
