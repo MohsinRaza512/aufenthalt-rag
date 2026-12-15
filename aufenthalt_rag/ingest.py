@@ -35,7 +35,7 @@ def parse(rows: list[dict]) -> dict | None:
     """
     law, number = LAWS[rows[0]["directory_name"]], rows[0]["paragraph"]
     main = rows[0]["text_t"]
-    match = re.search(r"^§ \S+ ?(.*)$", main, re.M)
+    match = re.search(r"^§ \S+ ?(.*)$", main, re.MULTILINE)
     if not match or "(weggefallen)" in match.group(0):
         return None
     body = clean(main[match.end() :])
