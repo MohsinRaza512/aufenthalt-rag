@@ -53,3 +53,15 @@ def test_dense_search_crosses_languages():
 def test_hybrid_rewards_agreement():
     both = HybridSearch(DenseSearch(CHUNKS, fake_encode), KeywordSearch(CHUNKS))
     assert ids(both.search("card for Studium Arbeitstage"))[0] == "A § 2"
+
+
+def test_cached_vectors_are_reused(tmp_path):
+    calls = []
+
+    def counting_encode(texts):
+        calls.append(len(texts))
+        return fake_encode(texts)
+
+    DenseSearch(CHUNKS, counting_encode, tmp_path)
+    DenseSearch(CHUNKS, counting_encode, tmp_path)
+    assert calls == [len(CHUNKS)]
